@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. Turtle Race: Stop At The Finish · Turtle Python</title><link rel="stylesheet" href="assets/lesson.css">
+<script src="assets/lesson.js" defer></script></head><body>
+<a class="skip" href="#main">Skip to lesson</a>
+<details id="navigation" open><summary>Turtle Python · Contents</summary><nav aria-label="Course"><a href="index.html">Home</a><h2>Lessons</h2><a href="turtle-variables-step-by-step.html">1. Turtle Variables: One Change Controls Many Lines</a><a href="turtle-for-loops-step-by-step.html">2. Turtle Loops: Repeat A Chunk</a><a href="turtle-regular-polygon-step-by-step.html">3. Regular Polygon Builder: Variables Plus Loops</a><a href="turtle-functions-step-by-step.html">4. Turtle Functions: Name A Chunk</a><a href="turtle-circles-arcs-step-by-step.html">5. Turtle Circles And Arcs: Curves That Repeat</a><a href="turtle-scene-builder-step-by-step.html">6. Turtle Scene Builder: Many Functions Make One Picture</a><a href="turtle-random-flower-field-step-by-step.html">7. Random Flower Field: Let Python Choose</a><a href="turtle-layered-flower-design-step-by-step.html">8. Layered Flower Design: Small Flower, Big Flower</a><a href="turtle-keyboard-control-step-by-step.html">9. Keyboard-Controlled Turtle: Programs That Wait</a><a href="turtle-animation-step-by-step.html">10. Animation: One Frame At A Time</a><a href="turtle-lists-step-by-step.html">11. Lists: A Growing Group Of Turtles</a><a href="turtle-group-controls-step-by-step.html">12. Group Controls: One Key, Every Turtle</a><a href="turtle-animated-flower-field-step-by-step.html">13. Animated Flower Field: Redraw A New Frame</a><a href="turtle-return-values-step-by-step.html">14. Return Values: Make A Random Color</a><a href="turtle-if-else-step-by-step.html">15. Conditions: Choose A Turtle Path</a><a href="turtle-elif-step-by-step.html">16. More Conditions: Choose A Turtle Color</a><a href="turtle-remove-from-list-step-by-step.html">17. Remove From A List: Which Turtle Leaves?</a><a href="turtle-lost-turtles-step-by-step.html">18. Lost Turtles: Leave The Safe Zone</a><a href="turtle-find-and-filter-step-by-step.html">19. Find And Filter: Choose Turtles By A Rule</a><a href="turtle-undo-step-by-step.html">20. Undo One Turtle Action</a><a href="turtle-game-state-step-by-step.html">21. Game State: Catch A Falling Ball</a><a href="turtle-race-step-by-step.html" aria-current="page">22. Turtle Race: Stop At The Finish</a><a href="turtle-dictionaries-step-by-step.html">23. Dictionaries: Name The Racer Settings</a></nav><p class="stamp">Build 2026.11.18-081714-0500</p></details>
+<main id="main"><header><p class="eyebrow">STARLEAP / PYTHON TURTLE</p><p class="stamp">Build 2026.11.18-081714-0500</p></header>
+<details class="on-page"><summary>On this page</summary><ul><li><a href="#section-2">Step 1 - One Racer And A Finish Line</a></li><li><a href="#section-3">Step 2 - Lurch Until Red Wins</a></li><li><a href="#section-4">Step 2A - Count Down, Then Race</a></li><li><a href="#section-5">Step 3 - Add A Second Racer</a></li><li><a href="#section-6">Step 3A - Put The Winner On Screen</a></li><li><a href="#section-7">Step 4 - Three Racers In A List</a></li><li><a href="#section-8">Step 5 - Give Every Racer A Final Move</a></li><li><a href="#section-9">Step 5A - Call A Tie When Racers Match</a></li><li><a href="#section-10">Bonus - Give The Winner A Victory Dance</a></li><li><a href="#section-11">Teacher Check</a></li></ul></details><h1 id="section-1">22. Turtle Race: Stop At The Finish</h1>
+<p>The skill tree&#x27;s Turtle Race project practices <code>while</code>: repeat until a condition changes. This race has no keyboard input while it runs. For interactive games like Catcher, keep using scheduled ticks instead.</p>
+<h2 id="section-2">Step 1 - One Racer And A Finish Line</h2>
+<p>Save a new file named <code>turtle_race.py</code>. Type the starter program.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">import random</span>
+<span class="new">import turtle</span>
+<span class="new"></span>
+<span class="new">screen = turtle.Screen()</span>
+<span class="new">screen.setup(600, 400)</span>
+<span class="new">START_X = -200</span>
+<span class="new">FINISH_X = 200</span>
+<span class="new">FINISH_LINE_BOTTOM = -120</span>
+<span class="new">FINISH_LINE_LENGTH = 240</span>
+<span class="new">MIN_STEP = 5</span>
+<span class="new">MAX_STEP = 15</span>
+<span class="new"></span>
+<span class="new">def draw_finish_line():</span>
+<span class="new">    judge = turtle.Turtle()</span>
+<span class="new">    judge.hideturtle()</span>
+<span class="new">    judge.teleport(FINISH_X, FINISH_LINE_BOTTOM)</span>
+<span class="new">    judge.left(90)</span>
+<span class="new">    judge.forward(FINISH_LINE_LENGTH)</span>
+<span class="new"></span>
+<span class="new">draw_finish_line()</span>
+<span class="new"></span>
+<span class="new">red = turtle.Turtle()</span>
+<span class="new">red.shape(&#x27;turtle&#x27;)</span>
+<span class="new">red.color(&#x27;red&#x27;)</span>
+<span class="new">red.penup()</span>
+<span class="new">red.goto(START_X, 50)</span>
+<span class="new"></span>
+<span class="new">screen.mainloop()</span></code></pre>
+<p>Run it. <code>draw_finish_line()</code> has one job: make and place the hidden <code>judge</code> turtle, then draw the finish line. <code>teleport</code> moves it without drawing the trip from the center. The line&#x27;s bottom and length have names at the top so you can change the track without searching through the function. <code>START_X</code> and <code>FINISH_X</code> name the two x positions that define the race. The red racer starts at <code>x = -200</code> and must reach <code>x = 200</code>, gaining 400 units. <code>MIN_STEP</code> and <code>MAX_STEP</code> will set the range of random moves. Change <code>FINISH_X</code> to <code>100</code> and run, then restore it to <code>200</code>.</p>
+<h2 id="section-3">Step 2 - Lurch Until Red Wins</h2>
+<p>Add this loop just before <code>screen.mainloop()</code>.</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">red.goto(START_X, 50)</span>
+<span class="new">while red.xcor() &lt; FINISH_X:</span>
+<span class="new">    step = random.randint(MIN_STEP, MAX_STEP)</span>
+<span class="new">    red.forward(step)</span>
+<span class="new">print(&#x27;Red finished at&#x27;, round(red.xcor()))</span>
+<span class="reference">screen.mainloop()</span></code></pre>
+<p>Predict why the loop eventually stops, then run. <code>step</code> gets a random number from <code>MIN_STEP</code> to <code>MAX_STEP</code>; <code>forward(step)</code> uses it. Each move adds at least 5 to the x coordinate. The last step may carry red past the finish. Change <code>MIN_STEP</code> to <code>1</code> and <code>MAX_STEP</code> to <code>3</code>, observe a slower race, then restore them. A <code>while</code> loop must change something that can make its condition false.</p>
+<h2 id="section-4">Step 2A - Count Down, Then Race</h2>
+<p>Give everyone time to see the start. Add these settings below <code>MAX_STEP</code>. The font tuple gives the announcer one reusable text style for the countdown and winner.</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">MAX_STEP = 15</span>
+<span class="new">COUNTDOWN_START = 3</span>
+<span class="new">COUNTDOWN_DELAY_MS = 1000</span>
+<span class="new">GO_DELAY_MS = 500</span>
+<span class="new">ANNOUNCER_FONT = (&#x27;Arial&#x27;, 32, &#x27;bold&#x27;)</span>
+<span class="reference"></span>
+<span class="reference">def draw_finish_line():</span></code></pre>
+<p>Below red&#x27;s setup, add a hidden turtle to write large numbers near the top. <code>countdown_number</code> is the changing number; the constants above stay fixed.</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">red.goto(START_X, 50)</span>
+<span class="new">announcer = turtle.Turtle()</span>
+<span class="new">announcer.hideturtle()</span>
+<span class="new">announcer.penup()</span>
+<span class="new">announcer.goto(0, 130)</span>
+<span class="new">countdown_number = COUNTDOWN_START</span></code></pre>
+<p>Move the Step 2 race loop and print into a function. Replace the old loop and print with this code:</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">def start_race():</span>
+<span class="new">    announcer.clear()</span>
+<span class="new">    while red.xcor() &lt; FINISH_X:</span>
+<span class="new">        step = random.randint(MIN_STEP, MAX_STEP)</span>
+<span class="new">        red.forward(step)</span>
+<span class="new">    final_x = red.xcor()</span>
+<span class="new">    print(&#x27;Red finished at&#x27;, round(final_x))</span></code></pre>
+<p>Now add the countdown function below <code>start_race()</code>:</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">def show_countdown():</span>
+<span class="new">    global countdown_number</span>
+<span class="new">    announcer.clear()</span>
+<span class="new">    if countdown_number &gt; 0:</span>
+<span class="new">        announcer.write(countdown_number, align=&#x27;center&#x27;, font=ANNOUNCER_FONT)</span>
+<span class="new">        countdown_number -= 1</span>
+<span class="new">        screen.ontimer(show_countdown, COUNTDOWN_DELAY_MS)</span>
+<span class="new">    else:</span>
+<span class="new">        announcer.write(&#x27;Go!&#x27;, align=&#x27;center&#x27;, font=ANNOUNCER_FONT)</span>
+<span class="new">        screen.ontimer(start_race, GO_DELAY_MS)</span></code></pre>
+<p>Call <code>show_countdown()</code> once before <code>screen.mainloop()</code>:</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="new">show_countdown()</span>
+<span class="reference">screen.mainloop()</span></code></pre>
+<p>The line <code>countdown_number -= 1</code> subtracts 1 and saves the new value back into <code>countdown_number</code>. It is a shorter way to write <code>countdown_number = countdown_number - 1</code>. For example, when the number is 3, that line changes it to 2. The announcer writes the number <strong>before</strong> subtracting, so students still see 3 first. <code>global countdown_number</code> lets this function change the variable created above it.</p>
+<p>Run it. You should see 3, 2, 1, then Go! The race starts half a second after Go appears. <code>ontimer</code> schedules the next display without a sleep loop; the race function is called only after the countdown reaches zero. Point to the line that schedules <code>start_race</code> and the line that calls <code>show_countdown</code> once.</p>
+<h2 id="section-5">Step 3 - Add A Second Racer</h2>
+<p>Add a blue turtle below red&#x27;s setup.</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">red.goto(START_X, 50)</span>
+<span class="new">blue = turtle.Turtle()</span>
+<span class="new">blue.shape(&#x27;turtle&#x27;)</span>
+<span class="new">blue.color(&#x27;blue&#x27;)</span>
+<span class="new">blue.penup()</span>
+<span class="new">blue.goto(START_X, -50)</span></code></pre>
+<p>Replace the <code>start_race()</code> function with this version. Keep <code>show_countdown()</code> and its one startup call.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">def start_race():</span>
+<span class="new">    announcer.clear()</span>
+<span class="new">    while red.xcor() &lt; FINISH_X and blue.xcor() &lt; FINISH_X:</span>
+<span class="new">        red_step = random.randint(MIN_STEP, MAX_STEP)</span>
+<span class="new">        red.forward(red_step)</span>
+<span class="new">        if red.xcor() &lt; FINISH_X:</span>
+<span class="new">            blue_step = random.randint(MIN_STEP, MAX_STEP)</span>
+<span class="new">            blue.forward(blue_step)</span>
+<span class="new"></span>
+<span class="new">    if red.xcor() &gt;= FINISH_X:</span>
+<span class="new">        print(&#x27;Red wins&#x27;)</span>
+<span class="new">    else:</span>
+<span class="new">        print(&#x27;Blue wins&#x27;)</span></code></pre>
+<p>Run the race several times. The second racer only moves if red did not already cross. The loop&#x27;s <code>and</code> condition becomes false as soon as either racer reaches the finish. Predict what would happen if the inner <code>if</code> were removed: both could cross in one pass, making the winner ambiguous.</p>
+<h2 id="section-6">Step 3A - Put The Winner On Screen</h2>
+<p>The announcer clears Go when <code>start_race()</code> begins. At the end of <code>start_race()</code>, replace the two <code>print</code> branches with a winner name, a message, and one on-screen announcement:</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">    if red.xcor() &gt;= FINISH_X:</span>
+<span class="new">        winner_name = &#x27;red&#x27;</span>
+<span class="reference">    else:</span>
+<span class="new">        winner_name = &#x27;blue&#x27;</span>
+<span class="new">    message = winner_name + &#x27; wins!&#x27;</span>
+<span class="new">    announcer.write(message, align=&#x27;center&#x27;, font=ANNOUNCER_FONT)</span>
+<span class="new">    print(message)</span></code></pre>
+<p>Run it. After Go disappears and the racers move, the winner appears in the Turtle window. <code>winner_name</code> holds the result of the race; <code>message</code> adds the words students will see. The same message also prints in the console. Predict what the screen will say when blue wins.</p>
+<h2 id="section-7">Step 4 - Three Racers In A List</h2>
+<p>For a larger race, keep each turtle in a list. Save a copy of your file. Add a green turtle in a third lane and a <code>racers</code> list below blue&#x27;s setup.</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">blue.goto(START_X, -50)</span>
+<span class="new">green = turtle.Turtle()</span>
+<span class="new">green.shape(&#x27;turtle&#x27;)</span>
+<span class="new">green.color(&#x27;green&#x27;)</span>
+<span class="new">green.penup()</span>
+<span class="new">green.goto(START_X, 0)</span>
+<span class="new">racers = [red, blue, green]</span></code></pre>
+<p>Replace only <code>start_race()</code> with this version. Keep the countdown function and its one startup call.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">def start_race():</span>
+<span class="new">    announcer.clear()</span>
+<span class="new">    winner = None</span>
+<span class="new">    while winner is None:</span>
+<span class="new">        for racer in racers:</span>
+<span class="new">            if winner is None:</span>
+<span class="new">                step = random.randint(MIN_STEP, MAX_STEP)</span>
+<span class="new">                racer.forward(step)</span>
+<span class="new">                if racer.xcor() &gt;= FINISH_X:</span>
+<span class="new">                    winner = racer</span>
+<span class="new">    winner_color = winner.pencolor()</span>
+<span class="new">    message = winner_color + &#x27; wins!&#x27;</span>
+<span class="new">    announcer.write(message, align=&#x27;center&#x27;, font=ANNOUNCER_FONT)</span>
+<span class="new">    print(message)</span></code></pre>
+<p>Run it. The <code>if winner is None</code> guard stops later racers from moving after one crosses. <code>None</code> means no winner has been chosen yet. The announcer now uses the winning turtle&#x27;s color to name it on the screen. Change the starting lanes so you can see all three turtles clearly; they should have different y coordinates.</p>
+<h2 id="section-8">Step 5 - Give Every Racer A Final Move</h2>
+<p>In Step 4, the loop checks for a winner after <strong>each</strong> turtle moves. If red crosses first, blue and green do not get a move in that round. For a close race, let everyone take one move, then choose the turtle furthest to the right. Replace <code>start_race()</code> with this version:</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">def start_race():</span>
+<span class="new">    announcer.clear()</span>
+<span class="new">    winner = None</span>
+<span class="new">    while winner is None:</span>
+<span class="new">        for racer in racers:</span>
+<span class="new">            step = random.randint(MIN_STEP, MAX_STEP)</span>
+<span class="new">            racer.forward(step)</span>
+<span class="new"></span>
+<span class="new">        leader = racers[0]</span>
+<span class="new">        for racer in racers:</span>
+<span class="new">            if racer.xcor() &gt; leader.xcor():</span>
+<span class="new">                leader = racer</span>
+<span class="new">        if leader.xcor() &gt;= FINISH_X:</span>
+<span class="new">            winner = leader</span>
+<span class="new"></span>
+<span class="new">    winner_color = winner.pencolor()</span>
+<span class="new">    message = winner_color + &#x27; wins!&#x27;</span>
+<span class="new">    announcer.write(message, align=&#x27;center&#x27;, font=ANNOUNCER_FONT)</span>
+<span class="new">    print(message)</span></code></pre>
+<p>The first <code>for</code> loop gives <strong>all</strong> racers a move. The second starts with one possible leader and replaces it whenever it finds a turtle further right. After the full round, the race ends if that leader has reached the finish line. Even if red crosses first during a round, blue or green can win by ending further past the line. Predict the winner if red ends at x = 202, blue at x = 207, and green at x = 204.</p>
+<h2 id="section-9">Step 5A - Call A Tie When Racers Match</h2>
+<p>The comparison uses <code>&gt;</code>, so two racers at the same furthest x coordinate leave the first one as <code>winner</code>. They actually tied. At the end of <code>start_race()</code>, replace the winner message lines with this check:</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">    winner_color = winner.pencolor()</span>
+<span class="reference">    message = winner_color + &#x27; wins!&#x27;</span>
+<span class="new">    tied_racers = []</span>
+<span class="new">    for racer in racers:</span>
+<span class="new">        if racer.xcor() == winner.xcor():</span>
+<span class="new">            tied_racers.append(racer)</span>
+<span class="new">    if len(tied_racers) == 1:</span>
+<span class="new">        message = winner.pencolor() + &#x27; wins!&#x27;</span>
+<span class="new">    else:</span>
+<span class="new">        names = []</span>
+<span class="new">        for racer in tied_racers:</span>
+<span class="new">            names.append(racer.pencolor())</span>
+<span class="new">        message = &#x27;Tie: &#x27; + &#x27;, &#x27;.join(names)</span>
+<span class="reference">    announcer.write(message, align=&#x27;center&#x27;, font=ANNOUNCER_FONT)</span>
+<span class="reference">    print(message)</span></code></pre>
+<p><code>tied_racers</code> collects everyone at the furthest x coordinate. One turtle gets a win message; two or three get a tie message such as <code>Tie: red, blue</code>. <code>&#x27;, &#x27;.join(names)</code> puts a comma and space between the color names. Predict the announcement if red and green both finish at x = 207 while blue finishes at x = 202.</p>
+<h2 id="section-10">Bonus - Give The Winner A Victory Dance</h2>
+<p>The race still saves the winning turtle in <code>winner</code>. Add this function above <code>start_race()</code> so that turtle can spin in place:</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">def victory_dance(racer):</span>
+<span class="new">    for turn in range(4):</span>
+<span class="new">        racer.left(90)</span></code></pre>
+<p>At the end of <code>start_race()</code>, call it after announcing the result, but only when there is one winner:</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">    announcer.write(message, align=&#x27;center&#x27;, font=ANNOUNCER_FONT)</span>
+<span class="reference">    print(message)</span>
+<span class="new">    if len(tied_racers) == 1:</span>
+<span class="new">        victory_dance(winner)</span></code></pre>
+<p>Run it again. Four quarter turns make one full spin, and the winning turtle ends facing the finish line. The <code>racer</code> parameter lets the same dance work for red, blue, or green. On a tie, neither turtle spins. For an encore, try <code>range(8)</code> and predict how many spins that makes.</p>
+<h2 id="section-11">Teacher Check</h2>
+<p>Show the 3–2–1–Go display and the on-screen result. In Step 4, explain why the first racer to cross stops the others. In Step 5, point to the two loops: one moves everyone, and the other finds the furthest racer after the round. In Step 5A, explain how equal x coordinates produce a tie. For the bonus, show that only a sole winner spins. Point to the timer call that starts the race and the call that writes the result.</p><nav class="pager" aria-label="Previous and next"><a href="turtle-game-state-step-by-step.html">Previous: 21. Game State: Catch A Falling Ball</a><a href="turtle-dictionaries-step-by-step.html">Next: 23. Dictionaries: Name The Racer Settings</a></nav>
+<footer>Open IDLE, Thonny, or your Python editor to write and run turtle code. Lesson pages work offline.</footer></main></body></html>

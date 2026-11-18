@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23. Dictionaries: Name The Racer Settings · Turtle Python</title><link rel="stylesheet" href="assets/lesson.css">
+<script src="assets/lesson.js" defer></script></head><body>
+<a class="skip" href="#main">Skip to lesson</a>
+<details id="navigation" open><summary>Turtle Python · Contents</summary><nav aria-label="Course"><a href="index.html">Home</a><h2>Lessons</h2><a href="turtle-variables-step-by-step.html">1. Turtle Variables: One Change Controls Many Lines</a><a href="turtle-for-loops-step-by-step.html">2. Turtle Loops: Repeat A Chunk</a><a href="turtle-regular-polygon-step-by-step.html">3. Regular Polygon Builder: Variables Plus Loops</a><a href="turtle-functions-step-by-step.html">4. Turtle Functions: Name A Chunk</a><a href="turtle-circles-arcs-step-by-step.html">5. Turtle Circles And Arcs: Curves That Repeat</a><a href="turtle-scene-builder-step-by-step.html">6. Turtle Scene Builder: Many Functions Make One Picture</a><a href="turtle-random-flower-field-step-by-step.html">7. Random Flower Field: Let Python Choose</a><a href="turtle-layered-flower-design-step-by-step.html">8. Layered Flower Design: Small Flower, Big Flower</a><a href="turtle-keyboard-control-step-by-step.html">9. Keyboard-Controlled Turtle: Programs That Wait</a><a href="turtle-animation-step-by-step.html">10. Animation: One Frame At A Time</a><a href="turtle-lists-step-by-step.html">11. Lists: A Growing Group Of Turtles</a><a href="turtle-group-controls-step-by-step.html">12. Group Controls: One Key, Every Turtle</a><a href="turtle-animated-flower-field-step-by-step.html">13. Animated Flower Field: Redraw A New Frame</a><a href="turtle-return-values-step-by-step.html">14. Return Values: Make A Random Color</a><a href="turtle-if-else-step-by-step.html">15. Conditions: Choose A Turtle Path</a><a href="turtle-elif-step-by-step.html">16. More Conditions: Choose A Turtle Color</a><a href="turtle-remove-from-list-step-by-step.html">17. Remove From A List: Which Turtle Leaves?</a><a href="turtle-lost-turtles-step-by-step.html">18. Lost Turtles: Leave The Safe Zone</a><a href="turtle-find-and-filter-step-by-step.html">19. Find And Filter: Choose Turtles By A Rule</a><a href="turtle-undo-step-by-step.html">20. Undo One Turtle Action</a><a href="turtle-game-state-step-by-step.html">21. Game State: Catch A Falling Ball</a><a href="turtle-race-step-by-step.html">22. Turtle Race: Stop At The Finish</a><a href="turtle-dictionaries-step-by-step.html" aria-current="page">23. Dictionaries: Name The Racer Settings</a></nav><p class="stamp">Build 2026.11.18-081714-0500</p></details>
+<main id="main"><header><p class="eyebrow">STARLEAP / PYTHON TURTLE</p><p class="stamp">Build 2026.11.18-081714-0500</p></header>
+<details class="on-page"><summary>On this page</summary><ul><li><a href="#section-2">Step 1 - Look Up By Name</a></li><li><a href="#section-3">Step 2 - Change And Add Settings</a></li><li><a href="#section-4">Step 3 - Handle A Missing Key</a></li><li><a href="#section-5">Step 4 - Use The Settings With Turtles</a></li><li><a href="#section-6">Step 5 - Test A New Key</a></li><li><a href="#section-7">Teacher Check</a></li></ul></details><h1 id="section-1">23. Dictionaries: Name The Racer Settings</h1>
+<p>A list finds an item by position. The skill tree&#x27;s Dictionaries skill finds a value by a key you choose. Start in the console, then use a dictionary to set up turtles.</p>
+<h2 id="section-2">Step 1 - Look Up By Name</h2>
+<p>Save a new file named <code>racer_settings.py</code>. Type and run this program.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">speeds = {&#x27;red&#x27;: 8, &#x27;blue&#x27;: 12}</span>
+<span class="new">print(speeds[&#x27;red&#x27;])</span>
+<span class="new">print(speeds[&#x27;blue&#x27;])</span></code></pre>
+<p>Predict the two numbers. The text before each colon is a <strong>key</strong>; the number after it is the value. The square brackets now hold a key, not a list position.</p>
+<h2 id="section-3">Step 2 - Change And Add Settings</h2>
+<p>Add these lines at the bottom.</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">print(speeds[&#x27;blue&#x27;])</span>
+<span class="new">speeds[&#x27;red&#x27;] = 10</span>
+<span class="new">speeds[&#x27;green&#x27;] = 6</span>
+<span class="new">print(speeds)</span></code></pre>
+<p>Run it. Red has a new value, blue keeps its old value, and green is new. A dictionary can change without changing the variable name.</p>
+<h2 id="section-4">Step 3 - Handle A Missing Key</h2>
+<p>Add these lines.</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">print(speeds)</span>
+<span class="new">print(speeds.get(&#x27;purple&#x27;, 5))</span>
+<span class="new">print(&#x27;purple&#x27; in speeds)</span></code></pre>
+<p>Run it. The first line prints the fallback <code>5</code>; the second prints <code>False</code>. Now temporarily try <code>print(speeds[&#x27;purple&#x27;])</code> and read the <code>KeyError</code>. Remove that line before continuing. Use <code>get</code> when a missing key is expected and you have a sensible fallback.</p>
+<h2 id="section-5">Step 4 - Use The Settings With Turtles</h2>
+<p>Save a separate file named <code>dictionary_racers.py</code>. Type the complete program.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">import turtle</span>
+<span class="new"></span>
+<span class="new">screen = turtle.Screen()</span>
+<span class="new">screen.setup(600, 400)</span>
+<span class="new">START_X = -180</span>
+<span class="new">DISTANCE_SCALE = 10</span>
+<span class="new">speeds = {&#x27;red&#x27;: 8, &#x27;blue&#x27;: 12}</span>
+<span class="new">racers = []</span>
+<span class="new"></span>
+<span class="new">for color in speeds:</span>
+<span class="new">    racer = turtle.Turtle()</span>
+<span class="new">    racer.shape(&#x27;turtle&#x27;)</span>
+<span class="new">    racer.color(color)</span>
+<span class="new">    racer.penup()</span>
+<span class="new">    if color == &#x27;red&#x27;:</span>
+<span class="new">        racer.goto(START_X, 60)</span>
+<span class="new">    else:</span>
+<span class="new">        racer.goto(START_X, -60)</span>
+<span class="new">    racers.append(racer)</span>
+<span class="new"></span>
+<span class="new">for racer in racers:</span>
+<span class="new">    color = racer.pencolor()</span>
+<span class="new">    speed = speeds[color]</span>
+<span class="new">    distance = speed * DISTANCE_SCALE</span>
+<span class="new">    racer.forward(distance)</span>
+<span class="new"></span>
+<span class="new">screen.mainloop()</span></code></pre>
+<p>Predict which racer travels farther and run. The first loop visits each dictionary key to make a turtle. In the second loop, <code>pencolor()</code> gets that turtle&#x27;s color, <code>speeds[color]</code> looks up its number, and <code>DISTANCE_SCALE</code> turns the number into a move. <code>START_X</code> keeps the racers at the same starting line. The dictionary stores settings by color; each Turtle object keeps its own position.</p>
+<h2 id="section-6">Step 5 - Test A New Key</h2>
+<p>Add <code>&#x27;green&#x27;: 6</code> to the dictionary. Replace the lane choice with this three-way version.</p>
+<div class="code-label">EDIT VIEW - Gray = already there; dark = add or change</div><pre tabindex="0" aria-label="python code"><code><span class="reference">    racer.penup()</span>
+<span class="new">    if color == &#x27;red&#x27;:</span>
+<span class="new">        racer.goto(START_X, 60)</span>
+<span class="new">    elif color == &#x27;blue&#x27;:</span>
+<span class="new">        racer.goto(START_X, 0)</span>
+<span class="new">    else:</span>
+<span class="new">        racer.goto(START_X, -60)</span>
+<span class="reference">    racers.append(racer)</span></code></pre>
+<p>Run and show three different travel distances. If a key is misspelled, a lookup with <code>[...]</code> raises <code>KeyError</code>, which helps you find the mismatch.</p>
+<h2 id="section-7">Teacher Check</h2>
+<p>Explain how a dictionary key differs from a list index. Show one lookup, one changed value, and one missing-key fallback. Point to the two Turtle objects and say where their shared settings live.</p><nav class="pager" aria-label="Previous and next"><a href="turtle-race-step-by-step.html">Previous: 22. Turtle Race: Stop At The Finish</a></nav>
+<footer>Open IDLE, Thonny, or your Python editor to write and run turtle code. Lesson pages work offline.</footer></main></body></html>
