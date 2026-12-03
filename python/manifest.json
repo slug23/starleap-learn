@@ -1,6 +1,6 @@
 {
   "course": "turtle-python",
-  "build": "2026.11.18-081714-0500",
+  "build": "2026.12.02-204012-0500",
   "pages": [
     {
       "file": "turtle-variables-step-by-step.html",
@@ -185,6 +185,14 @@
       "group": "Lessons",
       "source": "src/turtle-dictionaries-step-by-step.md",
       "sha256": "63afb43d7ce0516f9e5bac1994fc4691a176e7c6f858b99cd7d9de6b7d438079"
+    },
+    {
+      "file": "adventure-player-step-by-step.html",
+      "title": "26. Adventure Player: Follow The Choices",
+      "number": 26,
+      "group": "Lessons",
+      "source": "src/adventure-player-step-by-step.md",
+      "sha256": "d9281aecbf97fc8bf1730c4ed426ec21d49c0d137e5d9a20991841e86fa12ab3"
     }
   ]
 }

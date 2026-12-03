@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26. Adventure Player: Follow The Choices · Turtle Python</title><link rel="stylesheet" href="assets/lesson.css">
+<script src="assets/lesson.js" defer></script></head><body>
+<a class="skip" href="#main">Skip to lesson</a>
+<details id="navigation" open><summary>Turtle Python · Contents</summary><nav aria-label="Course"><a href="index.html">Home</a><h2>Lessons</h2><a href="turtle-variables-step-by-step.html">1. Turtle Variables: One Change Controls Many Lines</a><a href="turtle-for-loops-step-by-step.html">2. Turtle Loops: Repeat A Chunk</a><a href="turtle-regular-polygon-step-by-step.html">3. Regular Polygon Builder: Variables Plus Loops</a><a href="turtle-functions-step-by-step.html">4. Turtle Functions: Name A Chunk</a><a href="turtle-circles-arcs-step-by-step.html">5. Turtle Circles And Arcs: Curves That Repeat</a><a href="turtle-scene-builder-step-by-step.html">6. Turtle Scene Builder: Many Functions Make One Picture</a><a href="turtle-random-flower-field-step-by-step.html">7. Random Flower Field: Let Python Choose</a><a href="turtle-layered-flower-design-step-by-step.html">8. Layered Flower Design: Small Flower, Big Flower</a><a href="turtle-keyboard-control-step-by-step.html">9. Keyboard-Controlled Turtle: Programs That Wait</a><a href="turtle-animation-step-by-step.html">10. Animation: One Frame At A Time</a><a href="turtle-lists-step-by-step.html">11. Lists: A Growing Group Of Turtles</a><a href="turtle-group-controls-step-by-step.html">12. Group Controls: One Key, Every Turtle</a><a href="turtle-animated-flower-field-step-by-step.html">13. Animated Flower Field: Redraw A New Frame</a><a href="turtle-return-values-step-by-step.html">14. Return Values: Make A Random Color</a><a href="turtle-if-else-step-by-step.html">15. Conditions: Choose A Turtle Path</a><a href="turtle-elif-step-by-step.html">16. More Conditions: Choose A Turtle Color</a><a href="turtle-remove-from-list-step-by-step.html">17. Remove From A List: Which Turtle Leaves?</a><a href="turtle-lost-turtles-step-by-step.html">18. Lost Turtles: Leave The Safe Zone</a><a href="turtle-find-and-filter-step-by-step.html">19. Find And Filter: Choose Turtles By A Rule</a><a href="turtle-undo-step-by-step.html">20. Undo One Turtle Action</a><a href="turtle-game-state-step-by-step.html">21. Game State: Catch A Falling Ball</a><a href="turtle-race-step-by-step.html">22. Turtle Race: Stop At The Finish</a><a href="turtle-dictionaries-step-by-step.html">23. Dictionaries: Name The Racer Settings</a><a href="adventure-player-step-by-step.html" aria-current="page">26. Adventure Player: Follow The Choices</a></nav><p class="stamp">Build 2026.12.02-204012-0500</p></details>
+<main id="main"><header><p class="eyebrow">STARLEAP / PYTHON TURTLE</p><p class="stamp">Build 2026.12.02-204012-0500</p></header>
+<details class="on-page"><summary>On this page</summary><ul><li><a href="#section-2">Step 1 - Put A Scene In A Dictionary</a></li><li><a href="#section-3">Step 2 - Give A Choice A Destination</a></li><li><a href="#section-4">Step 3 - Connect Three Scenes</a></li><li><a href="#section-5">Step 4 - Ask For A Choice</a></li><li><a href="#section-6">Step 5 - Choose Safely</a></li><li><a href="#section-7">Step 6 - Keep Playing Until An Ending</a></li><li><a href="#section-8">Step 7 - Give The Story Its Own File</a></li><li><a href="#section-9">Step 8 - Read The Story And Play</a></li><li><a href="#section-10">Teacher Check</a></li><li><a href="#section-11">Extensions - Longer Adventures</a></li></ul></details><h1 id="section-1">26. Adventure Player: Follow The Choices</h1>
+<p>Build a program that can play different stories without changing its Python code. Begin after Dictionaries (Lesson 23); you do not need classes. You will use lists, dictionaries, functions, conditions, and loops. Work through this project over several sittings if needed.</p>
+<h2 id="section-2">Step 1 - Put A Scene In A Dictionary</h2>
+<p>Make a folder named <code>adventure</code>. Save <code>player.py</code> inside it. Type this program.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">scene = {</span>
+<span class="new">    &#x27;text&#x27;: &#x27;A door stands open beside the stairs.&#x27;,</span>
+<span class="new">    &#x27;choices&#x27;: [&#x27;Open the door&#x27;, &#x27;Climb the stairs&#x27;]</span>
+<span class="new">}</span>
+<span class="new">print(scene[&#x27;text&#x27;])</span>
+<span class="new">print(scene[&#x27;choices&#x27;][0])</span></code></pre>
+<p>Run it. A dictionary value can be a list! <code>scene[&#x27;choices&#x27;]</code> finds that list; <code>[0]</code> finds its first item. This is <strong>nested data</strong>: one collection inside another.</p>
+<p class="callout">Change it: Add a third choice. Print that choice without changing the first two.</p>
+<h2 id="section-3">Step 2 - Give A Choice A Destination</h2>
+<p>Replace the whole program with this version.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">scene = {</span>
+<span class="new">    &#x27;text&#x27;: &#x27;A door stands open beside the stairs.&#x27;,</span>
+<span class="new">    &#x27;choices&#x27;: [</span>
+<span class="new">        {&#x27;text&#x27;: &#x27;Open the door&#x27;, &#x27;next&#x27;: &#x27;garden&#x27;},</span>
+<span class="new">        {&#x27;text&#x27;: &#x27;Climb the stairs&#x27;, &#x27;next&#x27;: &#x27;tower&#x27;}</span>
+<span class="new">    ]</span>
+<span class="new">}</span>
+<span class="new">choices = scene[&#x27;choices&#x27;]</span>
+<span class="new">first_choice = choices[0]</span>
+<span class="new">print(first_choice[&#x27;text&#x27;])</span>
+<span class="new">print(first_choice[&#x27;next&#x27;])</span></code></pre>
+<p>Each choice is now a dictionary with two named values. Its <code>text</code> is for the player. Its <code>next</code> is a scene <strong>ID</strong>: a short, unique name the program uses to find the destination. Keep IDs stable even when you rewrite the story text.</p>
+<p class="callout">Predict: Which lookup would print <code>tower</code>? Try it.</p>
+<h2 id="section-4">Step 3 - Connect Three Scenes</h2>
+<p>Replace the whole program with this small story. Keep the spellings of the scene IDs exactly the same in the links and the scene dictionary.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">story = {</span>
+<span class="new">    &#x27;title&#x27;: &#x27;The Hidden Door&#x27;,</span>
+<span class="new">    &#x27;start&#x27;: &#x27;hall&#x27;,</span>
+<span class="new">    &#x27;scenes&#x27;: {</span>
+<span class="new">        &#x27;hall&#x27;: {</span>
+<span class="new">            &#x27;text&#x27;: &#x27;A door stands open beside the stairs.&#x27;,</span>
+<span class="new">            &#x27;choices&#x27;: [</span>
+<span class="new">                {&#x27;text&#x27;: &#x27;Open the door&#x27;, &#x27;next&#x27;: &#x27;garden&#x27;},</span>
+<span class="new">                {&#x27;text&#x27;: &#x27;Climb the stairs&#x27;, &#x27;next&#x27;: &#x27;tower&#x27;}</span>
+<span class="new">            ]</span>
+<span class="new">        },</span>
+<span class="new">        &#x27;garden&#x27;: {</span>
+<span class="new">            &#x27;text&#x27;: &#x27;You find the missing dragon. You win!&#x27;,</span>
+<span class="new">            &#x27;choices&#x27;: []</span>
+<span class="new">        },</span>
+<span class="new">        &#x27;tower&#x27;: {</span>
+<span class="new">            &#x27;text&#x27;: &#x27;The ship is home. Your search ends here.&#x27;,</span>
+<span class="new">            &#x27;choices&#x27;: []</span>
+<span class="new">        }</span>
+<span class="new">    }</span>
+<span class="new">}</span>
+<span class="new">scenes = story[&#x27;scenes&#x27;]</span>
+<span class="new">current = story[&#x27;start&#x27;]</span>
+<span class="new">scene = scenes[current]</span>
+<span class="new">print(story[&#x27;title&#x27;])</span>
+<span class="new">print(scene[&#x27;text&#x27;])</span></code></pre>
+<p><code>current</code> holds an ID, not a whole scene. <code>scenes[current]</code> looks up the scene with that ID. In our story format, an empty choices list means an ending.</p>
+<p class="callout">Change it: Temporarily set <code>current = &#x27;tower&#x27;</code>. Run it, then restore <code>current = story[&#x27;start&#x27;]</code>. Explain why the printed scene changes.</p>
+<h2 id="section-5">Step 4 - Ask For A Choice</h2>
+<p>Add this code at the bottom.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">choices = scene[&#x27;choices&#x27;]</span>
+<span class="new">for number in range(len(choices)):</span>
+<span class="new">    print(f&quot;{number + 1}: {choices[number][&#x27;text&#x27;]}&quot;)</span>
+<span class="new">answer = input(&#x27;Choose a number: &#x27;)</span>
+<span class="new">print(f&quot;You typed: {answer}&quot;)</span></code></pre>
+<p><code>input</code> pauses for a line of keyboard input and returns text. Even when you type <code>1</code>, the result is the string <code>&#x27;1&#x27;</code>. <code>range(len(choices))</code> visits the list indexes, starting at zero. We show players numbers starting at one.</p>
+<p>An <strong>f-string</strong> starts with <code>f</code> before its opening quote. Python fills each <code>{...}</code> with the value of the expression inside, so <code>f&quot;You typed: {answer}&quot;</code> includes the player&#x27;s answer. Use double quotes around the f-string and single quotes for dictionary keys inside it, as in <code>{choices[number][&#x27;text&#x27;]}</code>.</p>
+<p>Run it. Type <code>2</code>, then try a word on another run. So far, the program only repeats your answer.</p>
+<h2 id="section-6">Step 5 - Choose Safely</h2>
+<p>Keep the <code>story</code> dictionary. Replace everything below that dictionary with this function and the call beneath it.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">def choose(choices):</span>
+<span class="new">    answers = {}</span>
+<span class="new">    for number in range(len(choices)):</span>
+<span class="new">        label = str(number + 1)</span>
+<span class="new">        choice = choices[number]</span>
+<span class="new">        print(f&quot;{label}: {choice[&#x27;text&#x27;]}&quot;)</span>
+<span class="new">        answers[label] = choice[&#x27;next&#x27;]</span>
+<span class="new">    answer = input(&#x27;Choose a number: &#x27;)</span>
+<span class="new">    while answer not in answers:</span>
+<span class="new">        print(&#x27;Please use one of the numbers shown.&#x27;)</span>
+<span class="new">        answer = input(&#x27;Choose a number: &#x27;)</span>
+<span class="new">    return answers[answer]</span>
+<span class="new"></span>
+<span class="new">current = story[&#x27;start&#x27;]</span>
+<span class="new">scene = story[&#x27;scenes&#x27;][current]</span>
+<span class="new">current = choose(scene[&#x27;choices&#x27;])</span>
+<span class="new">print(story[&#x27;scenes&#x27;][current][&#x27;text&#x27;])</span></code></pre>
+<p><code>str</code> turns a number into text so it can match the text returned by <code>input</code>. The f-string puts that label and the choice text on one nicely formatted line. <code>answers</code> matches the typed text to a destination ID. <code>not in</code> checks that a key is missing. The <code>while</code> loop asks again until the answer is a key we recognize. The function <strong>returns</strong> the chosen destination.</p>
+<p>Run it. Try a blank answer, a word, <code>0</code>, and <code>99</code> before choosing <code>1</code>. None should crash the game. Only call <code>choose</code> when there is at least one choice.</p>
+<h2 id="section-7">Step 6 - Keep Playing Until An Ending</h2>
+<p>Keep the dictionary and <code>choose</code> function. Replace the four lines below the function with this game loop.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">print(story[&#x27;title&#x27;])</span>
+<span class="new">current = story[&#x27;start&#x27;]</span>
+<span class="new">while True:</span>
+<span class="new">    scene = story[&#x27;scenes&#x27;][current]</span>
+<span class="new">    print()</span>
+<span class="new">    print(scene[&#x27;text&#x27;])</span>
+<span class="new">    if len(scene[&#x27;choices&#x27;]) == 0:</span>
+<span class="new">        print(&#x27;The end!&#x27;)</span>
+<span class="new">        break</span>
+<span class="new">    current = choose(scene[&#x27;choices&#x27;])</span></code></pre>
+<p><code>while True</code> keeps repeating. <code>break</code> leaves the loop when the current scene is an ending. Each turn looks up the current scene again, so a choice can lead to another decision, not just an ending.</p>
+<p class="callout">Change it: Give the tower one choice, <code>Go downstairs</code>, linking to <code>hall</code>. Play tower, hall, then garden. Returning paths are allowed! A story with returning or joining paths is a <strong>graph</strong>, rather than a strict tree.</p>
+<h2 id="section-8">Step 7 - Give The Story Its Own File</h2>
+<p>First save a copy of your working program as <code>player_in_memory.py</code>. We will move its data into a file using a small helper program.</p>
+<p>Create <code>make_story.py</code> in the same folder. Copy just your complete <code>story = {...}</code> dictionary into it. Add these imports above the dictionary.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">import json</span>
+<span class="new">from pathlib import Path</span></code></pre>
+<p>Add these lines below the dictionary.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">folder = Path(__file__).resolve().parent</span>
+<span class="new">story_file = folder / &#x27;story.json&#x27;</span>
+<span class="new">with story_file.open(&#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as file:</span>
+<span class="new">    json.dump(story, file, indent=2)</span>
+<span class="new">print(f&quot;Saved: {story_file}&quot;)</span></code></pre>
+<p>A <strong>file</strong> keeps information after a program ends. <code>Path(__file__).resolve().parent</code> finds the folder containing this Python program. <code>/</code> joins that folder with a filename. This keeps the story beside your program even if your editor runs Python from another folder.</p>
+<p><code>&#x27;w&#x27;</code> means write: it creates the file or replaces its old contents. <code>with</code> closes the file when its indented work finishes. <code>encoding=&#x27;utf-8&#x27;</code> supports text characters. <code>json.dump</code> writes our dictionaries, lists, and strings as <strong>JSON</strong>, a text format other programs can read. <code>indent=2</code> makes the file easier to read.</p>
+<p>Run <code>make_story.py</code> once. Open <code>story.json</code> in your editor and look for your scene IDs. JSON uses double quotes around text. Do not run the JSON file as Python. Running the helper again replaces the story file, so keep it only as a starter-file tool.</p>
+<h2 id="section-9">Step 8 - Read The Story And Play</h2>
+<p>In <code>player.py</code>, remove the whole <code>story = {...}</code> dictionary. Put this code at the top, above <code>def choose</code>. Keep the function and game loop from Steps 5-6.</p>
+<div class="code-label">CODE</div><pre tabindex="0" aria-label="python code"><code><span class="new">import json</span>
+<span class="new">from pathlib import Path</span>
+<span class="new"></span>
+<span class="new">folder = Path(__file__).resolve().parent</span>
+<span class="new">story_file = folder / &#x27;story.json&#x27;</span>
+<span class="new">with story_file.open(&#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:</span>
+<span class="new">    story = json.load(file)</span></code></pre>
+<p><code>&#x27;r&#x27;</code> means read. <code>json.load</code> rebuilds the lists and dictionaries from the file. It does not execute Python code. Run <code>player.py</code>: the game should still work.</p>
+<p class="callout">Change it: Edit a scene&#x27;s text inside <code>story.json</code>, save the file, and run the player again. Keep the quotes and commas in place. The new text should appear without editing the player. Next project, you will build a workshop that writes this file for you.</p>
+<h2 id="section-10">Teacher Check</h2>
+<p>Play both branches and a returning path. Demonstrate recovery from an invalid answer. Point to a list, a dictionary, a scene ID, and a file read. Explain why changing story text does not require changing the player.</p>
+<h2 id="section-11">Extensions - Longer Adventures</h2>
+<p>Saving player progress is an optional later project. The main game is complete without it.</p>
+<ul><li>Add a quit choice so someone can leave a story that loops.</li><li>Add a save command between scenes. Write a separate <code>progress.json</code> containing the current scene ID and a story ID or version. Do not overwrite <code>story.json</code>: story content and player progress have different jobs.</li><li>Add a resume choice at startup. Check that the saved story matches and the saved scene still exists before resuming. If there is no save yet, start a new game.</li><li>Later, save inventory and earlier decisions too. Test by saving midway, closing Python, reopening it, and continuing from the same scene.</li><li>Explore <code>try</code> and <code>except</code> to explain missing files or invalid JSON in friendly language. For now, <code>FileNotFoundError</code> means check the filename and folder; <code>JSONDecodeError</code> means check the JSON punctuation; <code>KeyError</code> may mean a scene link is misspelled.</li></ul><nav class="pager" aria-label="Previous and next"><a href="turtle-dictionaries-step-by-step.html">Previous: 23. Dictionaries: Name The Racer Settings</a></nav>
+<footer>Open IDLE, Thonny, or your Python editor to write and run turtle code. Lesson pages work offline.</footer></main></body></html>
